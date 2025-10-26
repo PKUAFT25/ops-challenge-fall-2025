@@ -5,7 +5,7 @@ import pandas as pd
 from numba import njit
 
 
-@njit(cache=True)
+@njit
 def _rolling_percentile_rank(values: np.ndarray, window: int) -> np.ndarray:
     n = values.shape[0]
     out = np.empty(n, dtype=np.float32)
